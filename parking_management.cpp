@@ -3,6 +3,7 @@
 #include <string>
 #include <ctime>
 #include <iomanip>
+#include <algorithm>
 using namespace std;
 
 class ParkingManagement
@@ -28,6 +29,13 @@ private:
     const float BIKE_RATE = 15.0;
     const float OTHER_RATE = 40.0;
 
+    // A slot is free only if no vehicle is parked in it
+    // and no exited vehicle is still waiting for its receipt
+    bool isSlotFree(int i)
+    {
+        return !slots[i].isParked && !slots[i].pendingReceipt;
+    }
+
     // Find vehicle using its number
     int findVehicle(string number)
     {
@@ -41,6 +49,7 @@ private:
     }
 
 public:
+
     // Constructor
     ParkingManagement()
     {
@@ -58,7 +67,7 @@ public:
 
         for (int i = 0; i < TOTAL_SLOTS; i++)
         {
-            if (!slots[i].isParked)
+            if (isSlotFree(i))
             {
                 slot = i;
                 break;
@@ -116,6 +125,11 @@ public:
                 cout << "Occupied ("
                      << slots[i].vehicleNumber << ")\n";
             }
+            else if (slots[i].pendingReceipt)
+            {
+                cout << "Reserved - receipt pending ("
+                     << slots[i].vehicleNumber << ")\n";
+            }
             else
             {
                 cout << "Available\n";
@@ -149,14 +163,15 @@ public:
 
         slots[slot].duration = difftime(
             slots[slot].exitTime,
-            slots[slot].entryTime);
+            slots[slot].entryTime
+        );
 
         slots[slot].isParked = false;
         slots[slot].pendingReceipt = true;
 
         cout << "\nVehicle Exit Recorded Successfully!\n";
         cout << "Parking Slot " << slot + 1
-             << " is now available.\n";
+             << " will be available after the receipt is generated.\n";
 
         cout << "Duration: "
              << static_cast<int>(slots[slot].duration / 3600)
@@ -209,8 +224,9 @@ public:
 
         // Charge at least one hour, rounding up
         int chargedHours = max(1,
-                               static_cast<int>(
-                                   (slots[slot].duration + 3599) / 3600));
+            static_cast<int>(
+                (slots[slot].duration + 3599) / 3600
+            ));
 
         float totalFee = chargedHours * rate;
 
@@ -284,28 +300,28 @@ public:
 
             switch (choice)
             {
-            case 1:
-                registerEntry();
-                break;
+                case 1:
+                    registerEntry();
+                    break;
 
-            case 2:
-                displaySlots();
-                break;
+                case 2:
+                    displaySlots();
+                    break;
 
-            case 3:
-                vehicleExit();
-                break;
+                case 3:
+                    vehicleExit();
+                    break;
 
-            case 4:
-                generateReceipt();
-                break;
+                case 4:
+                    generateReceipt();
+                    break;
 
-            case 5:
-                cout << "\nThank You for Using Parking System!\n";
-                break;
+                case 5:
+                    cout << "\nThank You for Using Parking System!\n";
+                    break;
 
-            default:
-                cout << "\nInvalid Choice! Try Again.\n";
+                default:
+                    cout << "\nInvalid Choice! Try Again.\n";
             }
 
         } while (choice != 5);
