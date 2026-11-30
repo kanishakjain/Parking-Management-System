@@ -1,4 +1,3 @@
-
 # 🚗 Parking Management System
 
 A console-based **Parking Management System** developed using C++ as a college project for the Object-Oriented Programming (OOPS) Lab.
@@ -7,130 +6,125 @@ The system helps manage vehicle parking operations through a simple menu-driven 
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 Managing parking spaces manually can be time-consuming and inefficient. This project provides a basic computerized solution to simplify parking management.
 
 The application maintains vehicle records, automatically assigns available parking slots, tracks vehicle parking duration, and calculates parking fees based on vehicle type and parking time.
 
-### 🎯 Project Objectives
+### Project Objectives
 
 - Automate basic parking management operations.
 - Maintain vehicle entry and exit records.
-- Display real-time parking slot availability during program execution.
+- Display parking slot availability during program execution.
 - Calculate parking duration automatically.
 - Generate parking receipts with fee details.
 - Demonstrate practical implementation of OOPS concepts in C++.
 
 ---
 
-## ✨ Features
+## Features
 
-### 1. Register Vehicle Entry
+### Module 1: Register Vehicle Entry
 - Accepts vehicle registration number.
 - Takes vehicle owner's name.
 - Accepts vehicle type (Car, Bike, or Other).
-- Automatically assigns the first available parking slot.
+- Automatically assigns the first free parking slot.
 - Records the vehicle's entry time.
 - Prevents duplicate registration of an already parked vehicle.
 
-### 2. Display Available Parking Slots
+### Module 2: Display Available Parking Slots
 - Displays the status of all 10 parking slots.
 - Shows occupied slots along with vehicle numbers.
-- Identifies available parking spaces.
-- Displays total, occupied, and available slots.
+- Shows slots that are reserved until an exited vehicle's receipt is generated.
+- Displays total, available, and occupied slot counts.
 
-### 3. Record Vehicle Exit
+### Module 3: Record Vehicle Exit and Duration
 - Searches for a vehicle using its registration number.
 - Records the vehicle's exit time.
 - Calculates total parking duration.
-- Frees the occupied parking slot.
-- Keeps the vehicle record available for receipt generation.
+- Keeps the slot reserved and the vehicle record safe until the receipt is generated.
 
-### 4. Calculate Parking Fees & Generate Receipt
+### Module 4: Calculate Parking Fees and Generate Receipts
 - Calculates charges according to vehicle type.
 - Automatically rounds parking duration up to the next complete hour.
 - Generates a detailed parking receipt.
 - Displays vehicle information, entry time, exit time, duration, hourly rate, and total fee.
+- Releases the slot for new vehicles once the receipt is generated.
 
-### 5. Exit Program
+### Exit Program
 - Safely terminates the application.
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | C++ | Core programming language |
 | OOPS | Program structure and organization |
-| Standard Template Library | String and utility operations |
-| Time Library | Entry, exit, and duration calculation |
+| Standard Library | Strings, input/output, formatting, and utilities (`iostream`, `string`, `iomanip`, `algorithm`) |
+| Time Library (`ctime`) | Entry, exit, and duration calculation |
 | GCC / MinGW | Compilation and execution |
 | VS Code | Development environment |
 
 ---
 
-## 💰 Parking Fee Structure
+## Parking Fee Structure
 
 The system uses the following predefined hourly rates:
 
 | Vehicle Type | Charges Per Hour |
 |---|---:|
-| Bike | ₹15 |
-| Car | ₹30 |
-| Other | ₹40 |
+| Bike | Rs. 15 |
+| Car | Rs. 30 |
+| Other | Rs. 40 |
 
 ### Fee Calculation
 
 The parking fee is calculated using:
 
-**Total Fee = Charged Hours × Hourly Rate**
+**Total Fee = Charged Hours x Hourly Rate**
 
-The system rounds the duration up to the next complete hour.
+The system rounds the duration up to the next complete hour. Any vehicle type other than Car or Bike is charged at the Other rate.
 
 Example:
 
-| Parking Duration | Vehicle | Total Fee |
-|---|---|---:|
-| 30 minutes | Car | ₹30 |
-| 1 hour | Car | ₹30 |
-| 1 hour 20 minutes | Car | ₹60 |
-| 2 hours 15 minutes | Bike | ₹45 |
-| 3 hours 10 minutes | Other | ₹160 |
+| Parking Duration | Vehicle | Charged Hours | Total Fee |
+|---|---|---:|---:|
+| 30 minutes | Car | 1 | Rs. 30 |
+| 1 hour | Car | 1 | Rs. 30 |
+| 1 hour 20 minutes | Car | 2 | Rs. 60 |
+| 2 hours 15 minutes | Bike | 3 | Rs. 45 |
+| 3 hours 10 minutes | Other | 4 | Rs. 160 |
 
 *Note: A minimum charge of one hour is applied.*
 
 ---
 
-## 🧠 OOPS Concepts Implemented
-
-This project demonstrates the following Object-Oriented Programming concepts:
+## OOPS Concepts Implemented
 
 ### 1. Class and Object
-A class named `ParkingManagement` is created to organize the entire parking system.
-
-An object of this class is created in the `main()` function to access its functionality.
+A class named `ParkingManagement` organizes the entire parking system. An object of this class is created in `main()` to access its functionality.
 
 ### 2. Encapsulation
-Vehicle information, parking slots, and parking rates are declared inside the private section of the class.
-
-Public member functions provide controlled access to the system.
+Vehicle records, parking slots, parking rates, and helper functions are declared in the private section of the class. Public member functions provide controlled access to the system.
 
 ### 3. Constructor
-A constructor initializes all parking slots as empty and resets the receipt status when a `ParkingManagement` object is created.
+A constructor marks all parking slots as empty and clears the receipt status when a `ParkingManagement` object is created.
 
 ### 4. Data Abstraction
-The user interacts with the system through a simple menu without needing to understand the internal implementation of parking operations.
+The user interacts with the system through a simple menu without needing to know how slots are searched or fees are calculated.
 
 ### 5. Member Functions
-Different functions are created for individual operations:
+Different functions handle individual operations:
 
 - `registerEntry()`
 - `displaySlots()`
 - `vehicleExit()`
 - `generateReceipt()`
 - `menu()`
+- `findVehicle()` and `isSlotFree()` (private helpers)
 
 ### 6. Structures
 A structure named `Vehicle` stores related vehicle information, including:
@@ -138,35 +132,32 @@ A structure named `Vehicle` stores related vehicle information, including:
 - Vehicle number
 - Owner name
 - Vehicle type
-- Entry time
-- Exit time
+- Entry and exit time
 - Parking duration
 - Parking status
 - Receipt status
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Parking-Management-System/
-│
-├── parking_management.cpp
-│
-└── README.md
+|
+|-- parking_management.cpp
+|
+`-- README.md
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## Installation and Setup
 
 ### Prerequisites
 
-Make sure you have the following installed:
-
-- C++ Compiler (GCC / MinGW)
-- Visual Studio Code (Recommended)
-- VS Code C/C++ Extension (Optional)
+- C++ compiler (GCC / MinGW)
+- Visual Studio Code (recommended)
+- VS Code C/C++ extension (optional)
 
 ### Step 1: Clone the Repository
 
@@ -181,8 +172,6 @@ cd Parking-Management-System
 ```
 
 ### Step 3: Compile the Program
-
-Using GCC:
 
 ```bash
 g++ parking_management.cpp -o parking_management
@@ -204,7 +193,7 @@ For Linux / macOS:
 
 ---
 
-## 🖥️ How to Use
+## How to Use
 
 After running the program, a menu with five options will appear.
 
@@ -225,16 +214,24 @@ Enter Your Choice:
 
 1. Select option `1` to register a vehicle.
 2. Enter its registration number, owner's name, and vehicle type.
-3. Select option `2` to view available parking slots.
+3. Select option `2` to view parking slot status.
 4. Select option `3` when the vehicle leaves.
 5. Select option `4` to calculate parking charges and generate its receipt.
 6. Select option `5` to close the application.
 
-**Important:** Generate the receipt after recording the vehicle exit. The system keeps the exited vehicle's information until its receipt is generated.
+**Important:** Generate the receipt after recording the vehicle exit. The exited vehicle's slot stays reserved, and its record is kept, until the receipt is generated. After that, the slot becomes available again.
+
+### Slot Status Shown by Option 2
+
+| Status | Meaning |
+|---|---|
+| Occupied (vehicle number) | A vehicle is currently parked in the slot. |
+| Reserved - receipt pending (vehicle number) | The vehicle has left, but its receipt has not been generated yet. |
+| Available | The slot is free for a new vehicle. |
 
 ---
 
-## 🧾 Sample Parking Receipt
+## Sample Parking Receipt
 
 ```text
 ========================================
@@ -244,10 +241,8 @@ Vehicle Number : RJ14AB1234
 Owner Name     : Rahul Sharma
 Vehicle Type   : Car
 Parking Slot   : 1
-
 Entry Time     : Recorded Entry Time
 Exit Time      : Recorded Exit Time
-
 Duration       : 1 hours and 20 minutes
 Charged Hours  : 2
 Rate Per Hour  : Rs. 30.00
@@ -261,22 +256,20 @@ Total Fee      : Rs. 60.00
 
 ---
 
-## ⚠️ Current Limitations
+## Current Limitations
 
 This project is designed as a basic console-based academic implementation.
 
 - Parking capacity is fixed at 10 slots.
-- Vehicle records are stored in memory.
-- All records are lost when the application terminates.
+- Vehicle records are stored in memory and are lost when the application terminates.
 - Receipts are displayed in the terminal and are not saved as separate files.
 - The application uses the system clock for time calculations.
+- Menu input is not validated; entering a non-numeric choice is not handled.
 - The application is designed for a single user and does not support multiple simultaneous operations.
 
 ---
 
-## 🚀 Future Enhancements
-
-The project can be extended with additional functionality, such as:
+## Future Enhancements
 
 - File handling for permanent vehicle record storage.
 - Database integration using MySQL or SQLite.
@@ -286,10 +279,11 @@ The project can be extended with additional functionality, such as:
 - Different parking rates for different time periods.
 - Admin authentication and management.
 - Support for multiple parking areas and different slot categories.
+- Input validation for menu choices.
 
 ---
 
-## 🎓 Academic Information
+## Academic Information
 
 | Detail | Information |
 |---|---|
@@ -303,20 +297,16 @@ The project can be extended with additional functionality, such as:
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Developed as an academic project for the OOPS Lab.**
 
-GitHub: [kanishakjain](https://github.com/kanishakjainjain)
+GitHub: [kanishakjain](https://github.com/kanishakjaim)
 
 ---
 
-## 📜 License
+## License
 
 This project is intended for educational and learning purposes.
 
 You are welcome to explore, modify, and improve the implementation for academic and personal learning.
-
----
-
-⭐ If you find this project useful, consider giving the repository a star!
