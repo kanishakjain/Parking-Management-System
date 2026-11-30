@@ -301,7 +301,7 @@ This project is designed as a basic console-based academic implementation.
 
 **Developed as an academic project for the OOPS Lab.**
 
-GitHub: [kanishakjain](https://github.com/kanishakjaim)
+GitHub: [kanishakjain](https://github.com/kanishakjain)
 
 ---
 
